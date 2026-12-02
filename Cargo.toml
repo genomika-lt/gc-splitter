@@ -1,0 +1,20 @@
+[package]
+name = "gc-splitter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Split concatenated nanopore reads in unaligned BAM files at GC-rich linker sequences"
+license = "MIT"
+repository = "https://github.com/jsimonas/gc-splitter"
+readme = "README.md"
+keywords = ["bioinformatics", "nanopore", "bam", "dorado", "concatemer"]
+categories = ["command-line-utilities", "science"]
+
+[dependencies]
+libdeflater = "1.26"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

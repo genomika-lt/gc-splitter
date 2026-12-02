@@ -1,0 +1,9 @@
+/target
+/dist
+*.bam
+*.cram
+*.bai
+*.crai
+!tests/data/*.bam
+__pycache__/
+.venv/

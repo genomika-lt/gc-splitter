@@ -1,0 +1,7 @@
+# Used by the release workflow: packages the prebuilt static binaries
+# (dist/amd64/gc-splitter, dist/arm64/gc-splitter) into a multi-arch image.
+FROM alpine:3.22
+ARG TARGETARCH
+RUN apk add --no-cache bash
+COPY dist/${TARGETARCH}/gc-splitter /usr/local/bin/gc-splitter
+ENTRYPOINT ["gc-splitter"]
